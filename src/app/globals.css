@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-black: #0D0D0D;
+  --color-brand-dark: #050505;
+  --color-brand-cream: #FAF7F0;
+  --color-brand-gold: #D9A227;
+  --color-brand-gold-dark: #B5841D;
+  --color-brand-gold-light: #F7D070;
+  
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-outfit), sans-serif;
+  
+  --animate-marquee: marquee 35s linear infinite;
+  --animate-fade-in-up: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Custom base overrides */
+:root {
+  --background: #FAF7F0;
+  --foreground: #0D0D0D;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Elegant scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D9A227;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B5841D;
+}
+
+/* Custom styling utilities */
+.gold-glow {
+  box-shadow: 0 0 15px rgba(217, 162, 39, 0.2);
+}
+
+.gold-glow-hover:hover {
+  box-shadow: 0 0 25px rgba(217, 162, 39, 0.4);
+}
+
+/* Custom scroll container with hidden scrollbar for marquee/strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Dotted spacer for menu list styling */
+.menu-dot-leader {
+  flex-grow: 1;
+  border-bottom: 2px dotted rgba(13, 13, 13, 0.15);
+  margin: 0 10px;
+  position: relative;
+  top: -4px;
+}
+
+.dark-menu-dot-leader {
+  flex-grow: 1;
+  border-bottom: 2px dotted rgba(217, 162, 39, 0.25);
+  margin: 0 10px;
+  position: relative;
+  top: -4px;
+}
+
+/* Animation trigger classes */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.active {
+  opacity: 1;
+  transform: translateY(0);
+}
